@@ -19,3 +19,21 @@ Content-Type: application/json
 
 ###
 
+# NEW ENDPOINT: Get parcels out for delivery by date
+GET http://localhost:8080/api/v1/parcels/out-for-delivery?deliveryDate=20200421
+Accept: application/json
+
+###
+
+# With pagination
+GET http://localhost:8080/api/v1/parcels/out-for-delivery?deliveryDate=20200421&page=0&size=2
+Accept: application/json
+
+###
+
+# Invalid date format (should return 400)
+GET http://localhost:8080/api/v1/parcels/out-for-delivery?deliveryDate=2020-04-21
+Accept: application/json
+
+###
+
